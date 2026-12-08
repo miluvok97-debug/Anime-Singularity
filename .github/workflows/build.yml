@@ -10,10 +10,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.2'
-          arguments: assembleDebug
+      - name: Build APK
+        run: |
+          wget https://gradle.org
+          unzip -q gradle-8.2-bin.zip
+          ./gradle-8.2/bin/gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: Kesz-Alkalmazas
